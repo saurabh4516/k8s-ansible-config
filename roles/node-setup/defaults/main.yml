@@ -1,0 +1,12 @@
+---
+node_setup_packages:
+  - ca-certificates
+  - curl
+  - gnupg
+  - chrony
+  - containerd
+
+node_setup_sysctl:
+  net.ipv4.ip_forward: "1"
+  net.bridge.bridge-nf-call-iptables: "1"
+  net.bridge.bridge-nf-call-ip6tables: "1"

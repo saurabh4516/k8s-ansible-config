@@ -1,0 +1,5 @@
+---
+alertmanager_config_dir: /opt/cloudcart/alertmanager
+alertmanager_slack_api_url: "{{ lookup('env', 'CLOUDCART_SLACK_WEBHOOK_URL') }}"
+alertmanager_slack_channel: "#cloudcart-alerts"
+alertmanager_receiver_name: cloudcart-slack

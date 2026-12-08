@@ -1,0 +1,24 @@
+---
+- name: Verify Slack webhook is provided
+  ansible.builtin.assert:
+    that:
+      - alertmanager_slack_api_url | length > 0
+    fail_msg: "Set CLOUDCART_SLACK_WEBHOOK_URL before configuring Alertmanager."
+  no_log: true
+
+- name: Create CloudCart Alertmanager configuration directory
+  ansible.builtin.file:
+    path: "{{ alertmanager_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+
+- name: Install Alertmanager notification configuration
+  ansible.builtin.template:
+    src: alertmanager.yml.j2
+    dest: "{{ alertmanager_config_dir }}/alertmanager.yml"
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
